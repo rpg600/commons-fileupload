@@ -62,14 +62,14 @@
   <!-- ====================================================================== -->
 
   <path id="build.classpath">
-    <pathelement location="${maven.repo.local}/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar"/>
+    <pathelement location="${maven.repo.local}/jakarta/servlet/jakarta.servlet-api/5.0.0/jakarta.servlet-api-5.0.0.jar"/>
     <pathelement location="${maven.repo.local}/portlet-api/portlet-api/1.0/portlet-api-1.0.jar"/>
     <pathelement location="${maven.repo.local}/commons-io/commons-io/2.2/commons-io-2.2.jar"/>
   </path>
   <path id="build.test.classpath">
     <pathelement location="${maven.repo.local}/junit/junit/4.11/junit-4.11.jar"/>
     <pathelement location="${maven.repo.local}/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"/>
-    <pathelement location="${maven.repo.local}/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar"/>
+    <pathelement location="${maven.repo.local}/jakarta/servlet/jakarta.servlet-api/5.0.0/jakarta.servlet-api-5.0.0.jar"/>
     <pathelement location="${maven.repo.local}/portlet-api/portlet-api/1.0/portlet-api-1.0.jar"/>
     <pathelement location="${maven.repo.local}/commons-io/commons-io/2.2/commons-io-2.2.jar"/>
   </path>
@@ -256,7 +256,9 @@
          basedir="${maven.build.outputDir}" 
          excludes="**/package.html">
       <manifest>
-        <attribute name="Main-Class"/>
+        <attribute name="Manifest-Version" value="1.0"/>
+        <attribute name="Bundle-Name" value="Commons FileUpload"/>
+        <attribute name="Bundle-SymbolicName" value="org.apache.commons.fileupload"/>
       </manifest>
     </jar>
   </target>
@@ -283,47 +285,43 @@
           unless="maven.mode.offline">
     <mkdir dir="${maven.repo.local}"/>
     <mkdir dir="${maven.repo.local}/junit/junit/4.11"/>
-    <get src="http://repository.apache.org/snapshots/junit/junit/4.11/junit-4.11.jar" 
+    <get src="https://repo1.maven.org/maven2/junit/junit/4.11/junit-4.11.jar" 
          dest="${maven.repo.local}/junit/junit/4.11/junit-4.11.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
-    <get src="http://repo.maven.apache.org/maven2/junit/junit/4.11/junit-4.11.jar" 
+    <get src="https://repo.maven.apache.org/maven2/junit/junit/4.11/junit-4.11.jar"
          dest="${maven.repo.local}/junit/junit/4.11/junit-4.11.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
     <mkdir dir="${maven.repo.local}/org/hamcrest/hamcrest-core/1.3"/>
-    <get src="http://repository.apache.org/snapshots/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar" 
+    <get src="https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar" 
          dest="${maven.repo.local}/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
-    <get src="http://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar" 
+    <get src="https://repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar"
          dest="${maven.repo.local}/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
-    <mkdir dir="${maven.repo.local}/javax/servlet/servlet-api/2.4"/>
-    <get src="http://repository.apache.org/snapshots/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar" 
-         dest="${maven.repo.local}/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar" 
-         usetimestamp="false" 
-         ignoreerrors="true"/>
-    <get src="http://repo.maven.apache.org/maven2/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar" 
-         dest="${maven.repo.local}/javax/servlet/servlet-api/2.4/servlet-api-2.4.jar" 
+    <mkdir dir="${maven.repo.local}/jakarta/servlet/jakarta.servlet-api/5.0.0"/>
+    <get src="https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/5.0.0/jakarta.servlet-api-5.0.0.jar"
+         dest="${maven.repo.local}/jakarta/servlet/jakarta.servlet-api/5.0.0/jakarta.servlet-api-5.0.0.jar"
          usetimestamp="false" 
          ignoreerrors="true"/>
     <mkdir dir="${maven.repo.local}/portlet-api/portlet-api/1.0"/>
-    <get src="http://repository.apache.org/snapshots/portlet-api/portlet-api/1.0/portlet-api-1.0.jar" 
+    <get src="https://repo1.maven.org/maven2/portlet-api/portlet-api/1.0/portlet-api-1.0.jar" 
          dest="${maven.repo.local}/portlet-api/portlet-api/1.0/portlet-api-1.0.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
-    <get src="http://repo.maven.apache.org/maven2/portlet-api/portlet-api/1.0/portlet-api-1.0.jar" 
+    <get src="https://repo.maven.apache.org/maven2/portlet-api/portlet-api/1.0/portlet-api-1.0.jar"
          dest="${maven.repo.local}/portlet-api/portlet-api/1.0/portlet-api-1.0.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
     <mkdir dir="${maven.repo.local}/commons-io/commons-io/2.2"/>
-    <get src="http://repository.apache.org/snapshots/commons-io/commons-io/2.2/commons-io-2.2.jar" 
+    <get src="https://repo1.maven.org/maven2/commons-io/commons-io/2.2/commons-io-2.2.jar" 
          dest="${maven.repo.local}/commons-io/commons-io/2.2/commons-io-2.2.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
-    <get src="http://repo.maven.apache.org/maven2/commons-io/commons-io/2.2/commons-io-2.2.jar" 
+    <get src="https://repo.maven.apache.org/maven2/commons-io/commons-io/2.2/commons-io-2.2.jar"
          dest="${maven.repo.local}/commons-io/commons-io/2.2/commons-io-2.2.jar" 
          usetimestamp="false" 
          ignoreerrors="true"/>
